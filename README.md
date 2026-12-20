@@ -20,6 +20,8 @@ npx expo run:ios
 
 A development session needs access to Metro. Release builds package the video, poster and subtitles locally. No media server or account is needed.
 
+For the web version, run `npx expo start --web`. Netlify builds and publishes the static web export using `netlify.toml`.
+
 ## Watch
 
 - Press Play. English and Malay start together. Jump to 0:12 for dialogue, drag the timeline to seek, or use the circular ten-second buttons. Tap the speed value for 0.5× to 2× playback.
