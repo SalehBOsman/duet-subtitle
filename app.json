@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Duet",
+    "slug": "duet",
+    "platforms": ["ios", "android"],
+    "scheme": "duet",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "plugins": ["expo-router", "expo-video", "expo-asset"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "studio.duet.player"
+    },
+    "android": {
+      "package": "studio.duet.player"
+    }
+  }
+}
