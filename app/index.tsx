@@ -121,7 +121,7 @@ export default function Player() {
           }}
         >
           <VideoView
-            style={StyleSheet.absoluteFill}
+            style={{ position: "absolute", width: "100%", height: "100%" }}
             player={player}
             nativeControls={false}
             contentFit="contain"

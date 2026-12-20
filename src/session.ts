@@ -12,17 +12,22 @@ export function useSession(player: VideoPlayer, prefs: Pref) {
   const [ended, setEnded] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   useEffect(() => {
-    function refresh() {
-      setStatus(player.status);
-      setPlaying(player.playing);
+    function syncTime() {
       setDuration(player.duration || 0);
       setTime(player.currentTime || 0);
     }
     const listeners = [
       player.addListener("timeUpdate", (e) => setTime(e.currentTime)),
-      player.addListener("statusChange", refresh),
+      // On web the event fires before the corresponding player property changes.
+      player.addListener("statusChange", ({ status }) => {
+        setStatus(status);
+        syncTime();
+      }),
       player.addListener("sourceLoad", (e) => setDuration(e.duration)),
-      player.addListener("playingChange", refresh),
+      player.addListener("playingChange", ({ isPlaying }) => {
+        setPlaying(isPlaying);
+        syncTime();
+      }),
       player.addListener("playToEnd", () => {
         setEnded(true);
         setPlaying(false);
@@ -30,7 +35,9 @@ export function useSession(player: VideoPlayer, prefs: Pref) {
       }),
       player.addListener("playbackRateChange", (e) => setRate(e.playbackRate)),
     ];
-    refresh();
+    setStatus(player.status);
+    setPlaying(player.playing);
+    syncTime();
     return () => listeners.forEach((sub) => sub.remove());
   }, [player]);
   useEffect(() => {

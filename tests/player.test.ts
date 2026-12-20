@@ -20,12 +20,12 @@ test("player hook follows native events and preserves playback across settings a
     status: "readyToPlay",
     playbackRate: 1,
     play() {
+      handlers.get("playingChange")!({ isPlaying: true });
       this.playing = true;
-      handlers.get("playingChange")!();
     },
     pause() {
       this.playing = false;
-      handlers.get("playingChange")!();
+      handlers.get("playingChange")!({ isPlaying: this.playing });
     },
     addListener(k: string, f: Function) {
       handlers.set(k, f);
@@ -72,7 +72,7 @@ test("player hook follows native events and preserves playback across settings a
   assert.equal(player.playing, true);
   act(() => {
     player.status = "loading";
-    handlers.get("statusChange")!();
+    handlers.get("statusChange")!({ status: player.status });
   });
   assert.match(v.lines[0], /守门人/);
   act(() => {
