@@ -2,7 +2,7 @@
   "expo": {
     "name": "Duet",
     "slug": "duet",
-    "platforms": ["ios", "android"],
+    "platforms": ["ios", "android", "web"],
     "scheme": "duet",
     "orientation": "default",
     "userInterfaceStyle": "dark",
